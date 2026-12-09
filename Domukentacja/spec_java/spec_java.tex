@@ -1,0 +1,167 @@
+% !TEX program = xelatex
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, top=2.4cm, bottom=2.4cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup[figure]{name=Rys., labelfont={bf,sf}, textfont={small}, skip=8pt}
+\captionsetup[table]{name=Tab., labelfont={bf,sf}, textfont={small}, skip=8pt}
+\usepackage{fontspec}
+\usepackage[polish, english, bidi=default, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{polish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+% Dopasowanie wysokości x-height czcionki mono do tekstu głównego oraz odblokowanie dzielenia
+\babelfont{tt}[Scale=MatchLowercase, HyphenChar={-}]{Noto Sans Mono}
+
+% Zwiększa tolerancję na przerwy w liniach (likwiduje uciekanie słów na margines)
+\emergencystretch=2.5em
+
+% Większa interlinia i oddech między akapitami
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\usepackage{enumitem}
+\setlist[itemize,1]{label=\textendash, leftmargin=1.6em, topsep=5pt, partopsep=2pt, itemsep=5pt, parsep=2pt}
+\setlist[itemize,2]{label=\textbullet, leftmargin=1.4em, topsep=3pt, partopsep=1pt, itemsep=3pt, parsep=1pt}
+\setlist[enumerate,1]{leftmargin=1.8em, topsep=5pt, partopsep=2pt, itemsep=5pt, parsep=2pt}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{banknavy}{RGB}{15, 28, 46}
+\definecolor{bankslate}{RGB}{85, 95, 110}
+\definecolor{bankrule}{RGB}{180, 185, 195}
+
+% Wyraźniejsza hierarchia sekcji i podsekcji
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{banknavy}}
+  {\thesection.}{0.6em}{}[\vspace{3pt}{\color{bankrule}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{banknavy}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{13pt plus 3pt minus 2pt}{5pt plus 2pt}
+
+% Wyróżniony podtytuł grupy
+\newcommand{\subblock}[1]{%
+  \par\addvspace{10pt}%
+  \noindent{\sffamily\bfseries\color{banknavy}#1}%
+  \par\nobreak\vspace{2pt}%
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=banknavy,
+    urlcolor=banknavy,
+    pdftitle={Specyfikacja Wymagan - Etap I - Pulpit pracownika},
+    pdfauthor={Jakub Ćwiora}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\sffamily\color{bankslate}\textbf{ZPO 2026/2027} \textbar\ PULPIT PRACOWNIKA -- OBIEG WNIOSKÓW}
+\fancyhead[R]{\footnotesize\sffamily\color{bankslate}ETAP I - SPECYFIKACJA WYMAGAŃ}
+\fancyfoot[L]{\footnotesize\sffamily\color{bankslate}Dokumentacja projektowa Java / Spring Boot}
+\fancyfoot[R]{\footnotesize\sffamily\color{bankslate}Strona \thepage}
+
+\begin{document}
+
+% --- NAGŁÓWEK ---
+\begin{center}
+  {\color{banknavy}\rule{\linewidth}{1.5pt}}\vspace{6pt}
+  {\LARGE\sffamily\bfseries\color{banknavy}ETAP I -- SPECYFIKACJA WYMAGAŃ}\\[4pt]
+  {\normalsize\sffamily\color{bankslate} Pulpit pracownika z obiegiem wniosków i obsługą zastępstw}\\[4pt]
+  {\color{banknavy}\rule{\linewidth}{0.5pt}}
+\end{center}
+
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash\hsize=1.4\hsize}X l >{\raggedright\arraybackslash\hsize=0.6\hsize}X@{}}
+  \textbf{Przedmiot:}   & Zaawansowane Programowanie Obiektowe                              & \textbf{Rok akademicki:} & 2026/2027 \\
+  \textbf{Autor:}       & Jakub Ćwiora                                                      & \textbf{Nr albumu:}      & 124381    \\
+  \textbf{Prowadzący:}  & dr inż. Marcin Szczegielniak                                      &                          &           \\
+  \textbf{Technologia:} & \multicolumn{3}{l}{Java / Spring Boot, PostgreSQL, React, Gradle}                                        \\
+\end{tabularx}
+\vspace{4pt}
+{\color{bankrule}\hrule height 0.5pt}
+\vspace{8pt}
+
+% ============================================================================
+\section{Opis problemu i użytkowników}
+% ============================================================================
+
+\textbf{Problem:} W firmie produkcyjnej wnioski (urlopowe, skierowania, zaświadczenia o zatrudnieniu) krążą w formie papierowej lub mailowej -- trudno śledzić ich status, a wniosek trafiający do nieobecnego przełożonego blokuje cały obieg. \\
+\textbf{Cel projektu:} aplikacja webowa (REST API w Spring Boot + SPA), w której pracownik składa wniosek, a system prowadzi go zdefiniowaną ścieżką akceptacji, automatycznie przekierowując go do zastępcy, gdy akceptujący jest niedostępny.
+
+\textbf{Użytkownicy (role):}
+\begin{itemize}
+  \item \textbf{Pracownik} -- składa i wycofuje własne wnioski, śledzi ich status.
+  \item \textbf{Kierownik działu} -- akceptuje/odrzuca wnioski podwładnych, może przekazać wniosek wyżej (dodatkowy krok).
+  \item \textbf{Kadry} -- obsługują wnioski kadrowe, wpisują nieobecności (L4, urlopy), tworzą szablony w kreatorze.
+  \item \textbf{Kierownik kadr} -- przełożony działu Kadr, akceptuje wnioski kadrowe wymagające wyższej decyzji.
+  \item \textbf{Zarząd, CEO (prezes zarządu)} -- najwyższe szczeble akceptacji (eskalacja).
+  \item \textbf{Administrator} -- zarządza kontami, rolami, strukturą organizacyjną, szablonami i przypisaniem zastępców.
+\end{itemize}
+
+\newpage
+% ============================================================================
+\section{Funkcjonalność}
+% ============================================================================
+
+\begin{itemize}
+  \item \textbf{Kreator wniosków} (Kadry, Admin): płaska lista pól formularza w czterech typach -- tekst, data, zakres dat, lista wyboru (bez pól warunkowych i zagnieżdżeń) -- oraz wybór ścieżki akceptacji: \textit{domyślnej} (przełożony $\rightarrow$ Kadry) lub \textit{stałej} (uporządkowana lista ról).
+  \item \textbf{Obieg wniosku:} statusy \textit{Złożony $\rightarrow$ W akceptacji $\rightarrow$ Zaakceptowany / Odrzucony / Wycofany}; każda decyzja zapisywana w historii z komentarzem.
+  \item \textbf{Dostępność i zastępstwa:} Kadry wpisują nieobecności (urlop, L4), Administrator przypisuje zastępców; pulpit na tej podstawie wyznacza dostępność akceptujących.
+  \item \textbf{Konta i logowanie:} własny mechanizm uwierzytelniania (Spring Security, hasła BCrypt) z autoryzacją opartą na rolach.
+  \item \textbf{Pulpit:} lista moich wniosków oraz skrzynka wniosków do decyzji.
+        % \item \textbf{Opcjonalnie (jeśli starczy czasu):} powiadomienia e-mail o nowym wniosku i decyzji, kalendarz nieobecności działu.
+\end{itemize}
+
+\textbf{Scenariusz kluczowy -- wniosek trafia do niedostępnej osoby:}
+\begin{enumerate}
+  \item Pracownik składa wniosek urlopowy (ścieżka domyślna); system wyznacza pierwszy krok -- bezpośredniego przełożonego, czyli kierownika działu.
+  \item Kierownik ma wpisane przez Kadry L4; system przekierowuje krok do zastępcy przypisanego przez Administratora i zapisuje to w historii.
+  \item Zastępca akceptuje; wniosek przechodzi do Kadr, a po akceptacji okres urlopu oznaczany jest jako nieobecność pracownika.
+\end{enumerate}
+
+\vspace{-2pt}
+\begin{table}[h!]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\textwidth}{@{}p{1.2cm} p{2.9cm} X@{}}
+    \toprule
+    \textbf{Kod}   & \textbf{Obszar}     & \textbf{Reguła biznesowa}                                                                                                                                                \\
+    \midrule
+    \textbf{RB-01} & Zastępstwo          & Krok przypisany niedostępnej osobie trafia do jej zastępcy, a gdy ten też jest niedostępny -- do najbliższej dostępnej osoby wyżej w hierarchii (aż do kierownika kadr). \\
+    \textbf{RB-02} & Brak samoakceptacji & Nikt nie może zaakceptować własnego wniosku -- taki krok jest automatycznie eskalowany wyżej.                                                                            \\
+    \textbf{RB-03} & Kolejność kroków    & Wniosek przechodzi do kolejnego kroku dopiero po akceptacji bieżącego; odrzucenie kończy obieg. Przekazanie wniosku wyżej dodaje nowy krok do ścieżki.                   \\
+    \textbf{RB-04} & Wycofanie           & Pracownik może wycofać wniosek tylko przed ostateczną decyzją.                                                                                                           \\
+    \textbf{RB-05} & Walidacja urlopu    & Data końca $\ge$ data początku; okres nie może nakładać się na inny zaakceptowany lub oczekujący wniosek urlopowy.                                                       \\
+    \textbf{RB-06} & Uprawnienia         & Kreator dostępny tylko dla ról Kadry i Admin; edycja szablonu nie zmienia wniosków już złożonych (wniosek przechowuje kopię ścieżki).                                    \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\vspace{-4pt}
+\newpage
+\textbf{Sytuacje błędne:}
+\begin{itemize}
+  \item \textbf{Nikt w hierarchii nie jest dostępny} -- wniosek pozostaje w kolejce u właściwego akceptującego, a wnioskodawca otrzymuje ostrzeżenie z przewidywaną datą powrotu przełożonego.
+  \item \textbf{Równoległa decyzja dwóch osób} (np. kierownik i zastępca) -- optymistyczne blokowanie (\texttt{@Version}); druga decyzja odrzucona z komunikatem HTTP 409.
+  \item \textbf{Niepoprawne dane formularza} -- walidacja \texttt{Bean Validation}, HTTP 400 z listą błędnych pól.
+  \item \textbf{Brak uprawnień / wygasła sesja} -- HTTP 403 / 401 i przekierowanie do logowania.
+\end{itemize}
+
+\end{document}
