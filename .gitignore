@@ -1,0 +1,37 @@
+### LaTeX (dokumentacja) ###
+*.aux
+*.log
+*.out
+*.synctex.gz
+docs
+*.prompty_dla_agenta_mentor_java_zpo.md
+
+### Backend (Gradle / Java) ###
+.gradle/
+**/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+*.class
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.zip
+
+### Frontend (Node / Angular) ###
+node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+npm-debug.log*
+yarn-error.log*
+
+### IDE i edytory ###
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+### System ###
+.DS_Store
+Thumbs.db
+Domukentacja/spec_java/prompty_dla_agenta_mentor_java_zpo.md
