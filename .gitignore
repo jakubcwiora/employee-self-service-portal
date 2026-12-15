@@ -4,7 +4,6 @@
 *.out
 *.synctex.gz
 docs
-*.prompty_dla_agenta_mentor_java_zpo.md
 
 ### Backend (Gradle / Java) ###
 .gradle/

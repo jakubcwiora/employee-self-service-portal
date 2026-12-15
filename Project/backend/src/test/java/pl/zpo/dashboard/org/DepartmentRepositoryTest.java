@@ -1,6 +1,5 @@
 package pl.zpo.dashboard.org;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
@@ -24,11 +23,6 @@ class DepartmentRepositoryTest extends AbstractIntegrationTest {
 
     @Autowired
     private DepartmentRepository departmentRepository;
-
-    @BeforeEach
-    void cleanUp() {
-        departmentRepository.deleteAll();
-    }
 
     @Test
     void shouldSaveAndFindDepartmentByIdAndNameIgnoreCase() {
