@@ -62,7 +62,7 @@ class UserRepositoryTest extends AbstractIntegrationTest {
     User boardMember = userRepository.save(TestData.user("board_member", board, ceo,
         Role.BOARD));
     User hrManager = userRepository.save(TestData.user("hr_manager", humanResources,
-        boardMember, Role.HR_MANAGER));
+        boardMember, Set.of(Role.DEPARTMENT_MANAGER, Role.HR)));
     User hr = userRepository.save(TestData.user("hr", humanResources, hrManager,
         Role.HR));
     User productionManager = userRepository.save(TestData.user("prod_manager",

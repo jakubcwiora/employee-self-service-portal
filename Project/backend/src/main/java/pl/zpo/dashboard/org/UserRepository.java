@@ -30,5 +30,16 @@ public interface UserRepository extends JpaRepository<User, Long> {
       """)
   Optional<User> findWithSupervisorById(@Param("id") Long userId);
 
+  @EntityGraph(attributePaths = {"roles", "supervisor"})
+  Optional<User> findWithRolesAndSupervisorById(Long id);
+
+  @Query("""
+      SELECT DISTINCT u
+      FROM User u
+      WHERE :role MEMBER OF u.roles
+      """)
+  @EntityGraph(attributePaths = {"roles", "supervisor"})
+  List<User> findAllWithRolesByRole(@Param("role") Role role);
+
 
 }

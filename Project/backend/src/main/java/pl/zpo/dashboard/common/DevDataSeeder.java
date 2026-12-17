@@ -110,9 +110,9 @@ public class DevDataSeeder implements ApplicationRunner {
     User admin = saveUser("admin", "Tomasz", "Kowalczyk", boardDept, ceo,
         Set.of(Role.ADMIN, Role.EMPLOYEE), now);
 
-    // 3. Kadry (5 osób)
-    User hrManager = saveUser("hr.manager", "Katarzyna", "Nowak", hr, ceo,
-        Set.of(Role.HR_MANAGER, Role.HR, Role.EMPLOYEE), now);
+    // 3. Kadry (5 osób; kierownik Kadr to zwykły DEPARTMENT_MANAGER + HR, rewizja D-02)
+    User hrManager = saveUser("hr.manager", "Katarzyna", "Nowak", hr, boardFin,
+        Set.of(Role.DEPARTMENT_MANAGER, Role.HR, Role.EMPLOYEE), now);
     User hrSpecialist = saveUser("hr.specialist", "Anna", "Mazur", hr, hrManager,
         Set.of(Role.HR, Role.EMPLOYEE), now);
     User hrPayroll = saveUser("hr.payroll", "Magdalena", "Krawczyk", hr, hrManager,
@@ -165,7 +165,7 @@ public class DevDataSeeder implements ApplicationRunner {
     List<User> montazTeam = seedDepartmentEmployees("montaz", assembly, montazManager, 26, 50, now);
 
     // 5c. Lakiernia — scenariusz eskalacji + RB-02: kierownik i zastępca 1 niedostępni,
-    //     zastępca 2 to sam wnioskodawca (lakiernia.worker) -> eskalacja do hr.manager (D-02)
+    //     zastępca 2 to sam wnioskodawca (lakiernia.worker) -> eskalacja do board.ops (D-02)
     User lakierniaManager = saveUser("lakiernia.manager", "Marcin", "Jabłoński", paintShop, boardOps,
         Set.of(Role.DEPARTMENT_MANAGER, Role.EMPLOYEE), now);
     User lakierniaDeputy1 = saveUser("lakiernia.deputy1", "Michał", "Król", paintShop, lakierniaManager,
