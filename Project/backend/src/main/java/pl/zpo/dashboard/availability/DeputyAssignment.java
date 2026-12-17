@@ -1,37 +1,39 @@
 package pl.zpo.dashboard.availability;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
-import org.jspecify.annotations.Nullable;
 import pl.zpo.dashboard.common.BaseEntity;
 import pl.zpo.dashboard.org.User;
 
 import java.time.Instant;
-import java.time.LocalDate;
 import java.util.Objects;
 
 @Entity
 @Table(name = "deputy_assignments")
 public class DeputyAssignment extends BaseEntity {
 
-
-  @NotNull
   @Column(name = "priority", nullable = false)
   private int priority;
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  @JoinColumn(name = "principal_id")
+  @JoinColumn(name = "principal_id", nullable = false)
   private User principal;
 
-
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  @JoinColumn(name = "deputy_id")
+  @JoinColumn(name = "deputy_id", nullable = false)
   private User deputy;
 
-  @Column(name = "assigned_at")
+  @Column(name = "assigned_at", nullable = false)
   private Instant assignedAt;
 
+  protected DeputyAssignment() {
+  }
 
+  public DeputyAssignment(User principal, User deputy, int priority, Instant assignedAt) {
+    applyPriority(priority);
+    applyDeputy(principal, deputy);
+    this.assignedAt = Objects.requireNonNull(assignedAt,
+        "Data utworzenia zastępstwa jest wymagana.");
+  }
   // --- Prywatne metody pomocnicze ---
 
   private void applyPriority(int priority) {
@@ -40,7 +42,7 @@ public class DeputyAssignment extends BaseEntity {
     this.priority = priority;
   }
 
-  private void assignDeputy(User principal, User deputy) {
+  private void applyDeputy(User principal, User deputy) {
     Objects.requireNonNull(principal, "Zastępowany nie może być pusty.");
     Objects.requireNonNull(deputy, "Zastępujący nie może być pusty.");
 
@@ -48,12 +50,17 @@ public class DeputyAssignment extends BaseEntity {
       throw new IllegalArgumentException("Użytkownik nie może sam się zastępować.");
     this.deputy = deputy;
     this.principal = principal;
-    this.assignedAt = Instant.now();
   }
 
   // --- Publiczne metody ---
-  public void updatePriority(int priority){
+  public void updatePriority(int priority) {
     applyPriority(priority);
+  }
+
+  public void assignDeputy(User deputy, Instant assignedAt) {
+    Objects.requireNonNull(assignedAt, "Data utworzenia zastępstwa jest wymagana.");
+    applyDeputy(this.principal, deputy);
+    this.assignedAt = assignedAt;
   }
 
   public int getPriority() {
