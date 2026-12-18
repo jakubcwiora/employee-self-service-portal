@@ -1,0 +1,5 @@
+package pl.zpo.dashboard.workflow;
+
+public enum HistoryEventType {
+  SUBMITTED, ASSIGNED, DELEGATED, ESCALATED, UNAVAILABLE_WARNING, APPROVED, REJECTED, FORWARDED, WITHDRAWN;
+}
