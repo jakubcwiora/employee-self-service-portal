@@ -23,6 +23,10 @@ public abstract class AbstractIntegrationTest {
   // NIGDY nie dopisuj flyway_schema_history (Flyway uznałby, że migracji nie było).
   private static final String TRUNCATE_ALL_TABLES = """
       TRUNCATE TABLE
+          request_history_entries,
+          request_steps,
+          requests,
+          request_templates,
           user_roles,
           app_users,
           departments,
